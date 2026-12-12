@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,64,112}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Non-Eventual Periodicity of Ramanujan's Mock Theta Function q omega(q) Modulo Every Integer m >= 2},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{15pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Non-Eventual Periodicity of Ramanujan's Mock Theta Function $q\omega(q)$ Modulo Every Integer $m \ge 2$}}
+\author{Gaurang Kumar}
+\date{December 13, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~1 of George E.\ Andrews and Mohamed El Bachraoui (\href{https://arxiv.org/abs/2612.08279}{\texttt{arXiv:2612.08279v1}}, December 2026): for every odd prime $p$, the Fourier coefficients of $q\omega(q)$, where $\omega(q)$ is Ramanujan's third-order mock theta function, are not eventually periodic modulo~$p$. Combined with Corollary~3 of Andrews and El Bachraoui (which settles $p=2$), this establishes unconditionally that the coefficients of $q\omega(q)$ are not eventually periodic modulo any integer $m \ge 2$. Our proof bypasses modular linear-congruence obstructions by combining Euler's Pentagonal Number Theorem, Watson's Appell--Lerch representation of $(q^2;q^2)_\infty\,q\omega(q)$, an exact signed divisor-sum formula for its coefficients, and Koukoulopoulos's unconditional theorem on primes in almost all short intervals in arithmetic progressions.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 11P81, 11F37, 11N05, 33D15.\\
+\textbf{Keywords:} mock theta functions, eventual periodicity, Appell--Lerch sums, Euler's Pentagonal Number Theorem, primes in short intervals.
+
+\section{Introduction and Main Result}
+
+Let $(a;q)_n := \prod_{j=0}^{n-1}(1-aq^j)$ for $n \ge 0$ and $(a;q)_\infty := \prod_{j=0}^\infty (1-aq^j)$. Ramanujan's third-order mock theta function $\omega(q)$ is defined by
+\[
+  \omega(q) := \sum_{n=0}^{\infty} \frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2},
+\]
+and satisfies the classical single-sum representation (see Fine~\cite{Fine1988})
+\begin{equation}\label{eq:qomega}
+  q\omega(q) = \sum_{n=0}^{\infty} \frac{q^{n+1}}{(q;q^2)_{n+1}} = \sum_{n=1}^{\infty} a(n)\,q^n
+  = q + 2q^2 + 3q^3 + 4q^4 + 6q^5 + 8q^6 + \cdots.
+\end{equation}
+Recall that an integer sequence $\{a(n)\}_{n \ge 1}$ is \emph{eventually periodic modulo $m$} ($m \ge 2$) if there exist integers $T \ge 1$ and $N_0 \ge 1$ such that $a(n+T) \equiv a(n) \pmod{m}$ for all $n \ge N_0$.
+
+In their recent paper on two-color partitions and their limits, Andrews and El Bachraoui~\cite{AndrewsElBachraoui2026} show that $q\omega(q)$ arises as the coefficientwise limit of a family of two-color partition generating functions $F_k(q)$, prove that $q\omega(q) \equiv qg(q) \pmod{2}$ for a sparse partial theta series $qg(q)$, and deduce that $\{a(n)\}$ is not eventually periodic modulo~$2$ (\cite[Corollary~3]{AndrewsElBachraoui2026}). In Section~6 of~\cite{AndrewsElBachraoui2026}, they formulate the following open problem:
+
+\medskip
+\noindent\textbf{Conjecture 1 (\cite{AndrewsElBachraoui2026}).} \emph{For every odd prime $p$, the coefficients of $q\omega(q)$ are not eventually periodic modulo~$p$.}
+\medskip
+
+As Andrews and El Bachraoui note in \cite[Remark~2]{AndrewsElBachraoui2026}, existing classifications of linear congruences for mock theta functions by Ahlgren and Kim~\cite{AhlgrenKim2015} (for $p=3$), Andersen~\cite{Andersen2014} (for $p \ge 5$), and Wang~\cite{Wang2026} (for simple vanishing congruences) do not by themselves resolve Conjecture~1: eventual periodicity modulo~$p$ only implies that $a(Tn+r) \equiv c_r \pmod{p}$ for $n \ge N_0$, and ruling out nonzero constants $c_r \not\equiv 0 \pmod{p}$ via linear-congruence theorems alone would require establishing infinitely many zeros modulo~$p$ in restricted progressions.
+
+In this note we resolve Conjecture~1 completely and unconditionally.
+
+\begin{theorem}\label{thm:main}
+For every odd prime $p$, the coefficient sequence $\{a(n)\}_{n \ge 1}$ of $q\omega(q)$ is not eventually periodic modulo~$p$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all-moduli}
+For every integer $m \ge 2$, the coefficient sequence $\{a(n)\}_{n \ge 1}$ of $q\omega(q)$ is not eventually periodic modulo~$m$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all-moduli}]
+If $\{a(n)\}$ were eventually periodic modulo $m \ge 2$, then it would be eventually periodic modulo every prime divisor $p \mid m$, contradicting either \cite[Corollary~3]{AndrewsElBachraoui2026} (when $p = 2$) or Theorem~\ref{thm:main} (when $p$ is odd).
+\end{proof}
+
+\noindent\textbf{Overview of the proof.}
+If $\{a(n)\}$ is eventually periodic modulo an odd prime $p$ with period $T \ge 1$, then $(1-q^T)\,q\omega(q) \equiv P(q) \pmod{p}$ for a nonzero polynomial $P(q) \in \mathbb{F}_p[q]$ of degree $D \ge 1$. Multiplying by $(q^2;q^2)_\infty$ converts this into local constancy modulo~$p$ along progressions mod~$T$ for the coefficients $\ell(m)$ of $L(q) := (q^2;q^2)_\infty\,q\omega(q)$ inside the quadratic gap intervals $I_n = [3n^2+n+D+1,\, 3n^2+5n+1]$ of Euler's Pentagonal Number Theorem (Section~\ref{sec:gaps}). On the other hand, Watson's Appell--Lerch identity~\cite{Watson1936} expresses $\ell(m)$ as an explicit signed divisor sum over divisors of $4m-1$, which evaluates to $\ell(m) = 2$ when $4m-1$ is a prime $P_1 > 3$ and to $\ell(m) = 0$ when $4m-1 = q_0 P_2$ is a semiprime with $q_0 \equiv 3 \pmod{4}$ and $P_2 > 3q_0$ prime (Section~\ref{sec:watson}). Because the intervals $I_n$ have length $\asymp n \asymp \sqrt{m}$---well above the $X^{1/6+\varepsilon}$ threshold of Koukoulopoulos's theorem on primes in almost all short intervals in arithmetic progressions~\cite{Koukoulopoulos2015}---almost every interval $I_n$ contains both a prime witness $m_1$ and a semiprime witness $m_2$ in the same residue class modulo~$T$, forcing $2 = \ell(m_1) \equiv \ell(m_2) = 0 \pmod{p}$ (Section~\ref{sec:analytic}).
+
+\section{Euler Gaps and Local Constancy Modulo \texorpdfstring{$p$}{p}}\label{sec:gaps}
+
+Define the integer power series
+\[
+  L(q) := (q^2;q^2)_\infty\,q\omega(q) = \sum_{m=1}^{\infty} \ell(m)\,q^m \in \mathbb{Z}[[q]],
+\]
+with the convention $\ell(m) = 0$ for $m \le 0$.
+
+\begin{lemma}\label{lem:gaps}
+Suppose $\{a(n)\}_{n \ge 1}$ is eventually periodic modulo a prime $p$ with period $T \ge 1$. Then there exists an integer $D \ge 1$ such that for every integer $n \ge 1$, setting
+\[
+  I_n := [3n^2 + n + D + 1,\; 3n^2 + 5n + 1] \cap \mathbb{Z},
+\]
+any two integers $m_1, m_2 \in I_n$ with $m_1 \equiv m_2 \pmod{T}$ satisfy
+\begin{equation}\label{eq:local-const}
+  \ell(m_1) \equiv \ell(m_2) \pmod{p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $a(m) := 0$ for $m \le 0$. Eventual periodicity of $\{a(n)\}$ modulo~$p$ with period $T \ge 1$ means that $a(m) - a(m-T) \equiv 0 \pmod{p}$ for all sufficiently large $m$. Hence
+\[
+  (1 - q^T)\,q\omega(q) = \sum_{m=1}^{\infty} \big(a(m) - a(m-T)\big)q^m \equiv P(q) \pmod{p}
+\]
+for a polynomial $P(q) \in \mathbb{F}_p[q]$. Since $a(1) = 1$ and $a(1-T) = 0$, we have $[q^1]P(q) = 1 \not\equiv 0 \pmod{p}$, so $P(q)$ is nonzero and $D := \deg P \ge 1$ is well-defined.
+
+Multiplying by $(q^2;q^2)_\infty$ and applying Euler's Pentagonal Number Theorem,
+\[
+  (q^2;q^2)_\infty = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(3k-1)},
+\]
+we obtain
+\begin{equation}\label{eq:diff-L}
+  (1 - q^T)L(q) \equiv P(q) \sum_{k \in \mathbb{Z}} (-1)^k q^{k(3k-1)} \pmod{p}.
+\end{equation}
+The exponent set $E := \{k(3k-1) : k \in \mathbb{Z}\}$ consists of $0$ together with $3k^2 - k < 3k^2 + k$ for $k \ge 1$, in strictly increasing order:
+\[
+  0 < 2 < 4 < \cdots < 3n^2 - n < 3n^2 + n < 3(n+1)^2 - (n+1) = 3n^2 + 5n + 2 < \cdots.
+\]
+Fix $n \ge 1$ and $m \in I_n$. Every nonzero term in the right-hand side of~\eqref{eq:diff-L} has exponent $e + j$ with $e \in E$ and $0 \le j \le D$. If $e = k(3k-1)$ with $|k| \le n$, then $e \le 3n^2 + n$, so $e + j \le 3n^2 + n + D < m$. If $|k| \ge n+1$, then $e \ge 3(n+1)^2 - (n+1) = 3n^2 + 5n + 2$, so $e + j \ge 3n^2 + 5n + 2 > m$. Thus $[q^m]\big(P(q)(q^2;q^2)_\infty\big) = 0$, and~\eqref{eq:diff-L} yields
+\[
+  \ell(m) \equiv \ell(m - T) \pmod{p} \qquad \text{for all } m \in I_n.
+\]
+Now let $m_1, m_2 \in I_n$ satisfy $m_1 \equiv m_2 \pmod{T}$. If $m_1 = m_2$ the claim is trivial; otherwise, without loss of generality $m_1 < m_2$, so $m_2 = m_1 + sT$ for some integer $s \ge 1$. For every $j \in \{1, 2, \dots, s\}$, we have $m_1 < m_1 + jT \le m_2$, so $m_1 + jT \in I_n$ and therefore $\ell(m_1 + jT) \equiv \ell(m_1 + (j-1)T) \pmod{p}$. Chaining these $s$ congruences gives $\ell(m_2) \equiv \ell(m_1) \pmod{p}$.
+\end{proof}
+
+\section{Exact Divisor-Sum Formula via Watson's Identity}\label{sec:watson}
+
+Let $\chi_{-4}$ denote the nonprincipal Dirichlet character modulo~$4$, given on odd integers $d$ by $\chi_{-4}(d) = (-1)^{(d-1)/2}$.
+
+\begin{lemma}\label{lem:divisor}
+For every integer $m \ge 1$,
+\begin{equation}\label{eq:divisor}
+  \ell(m) = \sum_{\substack{d \mid (4m-1) \\ 3d^2 = 4m-1}} \chi_{-4}(d)
+  + 2 \sum_{\substack{d \mid (4m-1) \\ 1 \le d < \sqrt{(4m-1)/3}}} \chi_{-4}(d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Watson's classical Appell--Lerch representation of $\omega(q)$~\cite[pp.~64--66]{Watson1936},
+\[
+  (q^2;q^2)_\infty\,\omega(q) = \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n(n+1)}}{1 - q^{2n+1}}.
+\]
+Pairing $n \ge 0$ with $-(n+1)$ via $\frac{1}{1-q^{2n+1}} - \frac{1}{1-q^{-(2n+1)}} = \frac{1+q^{2n+1}}{1-q^{2n+1}}$ and multiplying by $q$ gives
+\begin{align*}
+  L(q) &= \sum_{n=0}^{\infty} (-1)^n q^{3n^2+3n+1} \frac{1+q^{2n+1}}{1-q^{2n+1}} \\
+       &= \sum_{n=0}^{\infty} (-1)^n q^{3n^2+3n+1}
+          + 2\sum_{n=0}^{\infty} \sum_{k=1}^{\infty} (-1)^n q^{3n^2+3n+1 + k(2n+1)}.
+\end{align*}
+Set $d := 2n+1$. As $n$ runs over $\mathbb{Z}_{\ge 0}$, $d$ runs bijectively over all positive odd integers, $(-1)^n = \chi_{-4}(d)$, and $3n^2+3n+1 = (3d^2+1)/4$.
+\begin{itemize}
+  \item In the first sum, $m = 3n^2+3n+1 \iff 4m-1 = 3d^2$. Conversely, any positive integer $d$ satisfying $3d^2 = 4m-1$ is necessarily odd (since $4m-1$ is odd) and divides $4m-1$, recovering $n = (d-1)/2 \ge 0$ uniquely.
+  \item In the double sum, $m = 3n^2+3n+1 + k(2n+1) \iff 4m-1 = 3d^2 + 4kd = d(3d+4k)$. Given $(n,k) \in \mathbb{Z}_{\ge 0} \times \mathbb{Z}_{\ge 1}$, $d = 2n+1$ is a positive divisor of $4m-1$ with $3d^2 < 4m-1$, and $k = ((4m-1)/d - 3d)/4$ is uniquely determined. Conversely, given any positive divisor $d \mid (4m-1)$ with $3d^2 < 4m-1$, $d$ is odd (so $n = (d-1)/2 \in \mathbb{Z}_{\ge 0}$ and $d^2 \equiv 1 \pmod{4}$). Hence $d^{-1} \equiv d \pmod{4}$ and
+  \[
+    \frac{4m-1}{d} - 3d \equiv (-1)d - 3d = -4d \equiv 0 \pmod{4},
+  \]
+  so $k := ((4m-1)/d - 3d)/4$ is a well-defined positive integer.
+\end{itemize}
+Collecting the coefficient of $q^m$ yields~\eqref{eq:divisor}.
+\end{proof}
+
+\begin{lemma}\label{lem:witnesses}
+Let $m \ge 1$ be an integer.
+\begin{enumerate}
+  \item \emph{(Prime evaluation)} If $4m - 1 = P_1$ is a prime with $P_1 > 3$, then $\ell(m) = 2$.
+  \item \emph{(Semiprime evaluation)} If $4m - 1 = q_0 P_2$, where $q_0 \equiv 3 \pmod{4}$ is prime and $P_2 > 3q_0$ is prime, then $\ell(m) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~(1), the only positive divisors of $P_1$ are $1$ and $P_1$. Since $3\cdot 1^2 < P_1 < 3P_1^2$, the first sum in~\eqref{eq:divisor} is empty and the second sum has the single term $d=1$, giving $\ell(m) = 2\chi_{-4}(1) = 2$.
+
+In~(2), $P_2 > 3q_0 > q_0$ implies that $q_0$ and $P_2$ are distinct primes, so the positive divisors of $4m-1 = q_0 P_2$ are $1, q_0, P_2, q_0 P_2$. Since $3\cdot 1^2 < 3q_0^2 < q_0 P_2 < 3P_2^2 < 3(q_0 P_2)^2$, no divisor satisfies $3d^2 = q_0 P_2$ and the divisors satisfying $3d^2 < q_0 P_2$ are precisely $d=1$ and $d=q_0$. Thus~\eqref{eq:divisor} gives $\ell(m) = 2(\chi_{-4}(1) + \chi_{-4}(q_0)) = 2(1 - 1) = 0$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1} via Short Intervals in Arithmetic Progressions}\label{sec:analytic}
+
+By the unconditional theorem of Koukoulopoulos~\cite[Theorem~1.1]{Koukoulopoulos2015} on primes in almost all short intervals in arithmetic progressions (specialized to a fixed modulus $q \ge 1$ and applied dyadically via Markov's inequality, absorbing the negligible proper prime-power contribution into $\psi$), for any reduced residue class $a \pmod{q}$ with $\gcd(a,q)=1$ and any parameter $h = h(X)$ satisfying $X^{1/6+\varepsilon} \le h \le X$ (for fixed $\varepsilon > 0$), we have
+\begin{equation}\label{eq:kouk}
+  \operatorname{meas}\!\left\{ x \in [1, X] :
+    \left|\psi(x+h; q, a) - \psi(x; q, a) - \frac{h}{\varphi(q)}\right| > \frac{h}{2\varphi(q)}
+  \right\} = o_{q,\varepsilon}(X) \qquad (X \to \infty),
+\end{equation}
+where $\psi(y; q, a) := \sum_{\substack{n \le y \\ n \equiv a \pmod{q}}} \Lambda(n)$ is the Chebyshev prime-power counting function in the progression $a \pmod{q}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume for contradiction that $\{a(n)\}_{n \ge 1}$ is eventually periodic modulo an odd prime $p$ with period $T \ge 1$, and let $D \ge 1$ and $I_n = [3n^2+n+D+1,\, 3n^2+5n+1] \cap \mathbb{Z}$ be given by Lemma~\ref{lem:gaps}.
+
+Write $T = 2^\alpha T_0$ with $\alpha \ge 0$ and $T_0 \ge 1$ odd. Set
+\[
+  r := \frac{T_0 + 1}{2} \in \mathbb{Z}_{\ge 1}, \qquad a := 4r - 1 = 2T_0 + 1.
+\]
+Since $T_0$ is odd, we have $a \equiv 3 \pmod{4}$, $a$ is odd, and $a \equiv 1 \pmod{T_0}$; hence $\gcd(a, 4T) = 1$. Choose a prime $q_0 \equiv 3 \pmod{4}$ with $q_0 \nmid 4T$ (for instance, any prime $q_0 \equiv 3 \pmod{4}$ exceeding $T$). Then $\gcd(q_0, 4T) = 1$, so there is a unique residue class $c_0 \pmod{4T}$ such that $q_0 c_0 \equiv a \pmod{4T}$, and $\gcd(c_0, 4T) = 1$.
+
+For each integer $n \ge 1$, define the rescaled interval
+\[
+  J_n := [x_n, y_n], \qquad x_n := 12n^2 + 4n + 4D + 3,\qquad y_n := 12n^2 + 20n + 3.
+\]
+An integer $M \in J_n$ with $M \equiv 3 \pmod{4}$ corresponds via $m = (M+1)/4$ to an integer $m \in I_n$, and the congruence $M \equiv a = 4r - 1 \pmod{4T}$ is equivalent to $m \equiv r \pmod{T}$.
+
+Let $N$ be a sufficiently large integer, in particular $N > \max(D + 2,\, q_0/2)$, and set
+\[
+  X := 60N^2, \qquad h := 4N = \frac{2}{\sqrt{15}} X^{1/2}.
+\]
+For every integer $n \in [N, 2N]$, we verify three elementary geometric properties:
+\begin{enumerate}
+  \item \emph{Containment in $[X/5, X]$:} $x_n > 12N^2 = X/5$, and
+  \[
+    x_n + 4N \le 48N^2 + 12N + 4D + 3 \le 60N^2 = X \qquad (\text{since } N \ge D + 2).
+  \]
+  \item \emph{Pairwise disjointness:} The intervals $[x_n, x_n + 4N]$ ($N \le n \le 2N$) are pairwise disjoint because
+  \[
+    x_{n+1} - (x_n + 4N) = 24n + 16 - 4N \ge 20N + 16 > 0.
+  \]
+  \item \emph{Short-interval inclusion:} For every $x \in [x_n, x_n + 4N]$,
+  \[
+    x + h \le x_n + 8N = y_n - (16n - 4D - 8N) \le y_n - (8N - 4D) < y_n,
+  \]
+  so $(x, x + h] \subset J_n$.
+\end{enumerate}
+
+We next bound the contribution of proper prime powers $p^k$ ($k \ge 2$) to $\psi(x+h; 4T, a) - \psi(x; 4T, a)$ uniformly for $x \in [X/5, X]$. By concavity of $u \mapsto u^{1/k}$,
+\[
+  (x + h)^{1/k} - x^{1/k} \le \frac{h}{k} x^{1/k - 1}.
+\]
+For $k = 2$, $\frac{h}{2} x^{-1/2} \le \frac{4N}{2\sqrt{12N^2}} = \frac{1}{\sqrt{3}} < 1$, so $(x^{1/2}, (x+h)^{1/2}]$ contains at most one integer, contributing at most $\frac{1}{2}\log(2X)$. For $k \ge 3$, $\frac{h}{k} x^{1/k - 1} < 1$ as well, so each $k \in [2, \log_2(2X)]$ contributes at most $\frac{1}{k}\log(2X)$. Summing over $k$ gives
+\[
+  R(x) := \sum_{k \ge 2} \sum_{\substack{x < p^k \le x+h \\ p^k \equiv a \pmod{4T}}} \log p
+  \le \sum_{2 \le k \le \log_2(2X)} \frac{\log(2X)}{k} = O(\log X \cdot \log\log X).
+\]
+Since $h/\varphi(4T) = 4N/\varphi(4T) \asymp_T X^{1/2}$, for all sufficiently large $N$ we have $R(x) < \frac{h}{2\varphi(4T)}$ uniformly on $[X/5, X]$.
+
+Let $E_1(N)$ denote the number of integers $n \in [N, 2N]$ such that $J_n$ contains no prime $P_1 \equiv a \pmod{4T}$. For each such $n$ and every $x \in [x_n, x_n + 4N]$, the interval $(x, x+h] \subset J_n$ contains no prime $P_1 \equiv a \pmod{4T}$, so $\psi(x+h; 4T, a) - \psi(x; 4T, a) = R(x) < \frac{h}{2\varphi(4T)}$, and hence
+\[
+  \left|\psi(x+h; 4T, a) - \psi(x; 4T, a) - \frac{h}{\varphi(4T)}\right| > \frac{h}{2\varphi(4T)}.
+\]
+Since the $E_1(N)$ intervals $[x_n, x_n + 4N] \subset [1, X]$ are pairwise disjoint and each has length $4N$, applying~\eqref{eq:kouk} with $q = 4T$ and $h = \frac{2}{\sqrt{15}} X^{1/2} \gg X^{1/6+\varepsilon}$ yields
+\[
+  E_1(N) \cdot 4N \le o_{T}(X) = o_{T}(60N^2),
+\]
+whence $E_1(N) = o(N)$ as $N \to \infty$ (with $T$ fixed).
+
+Now apply the identical argument to the scaled intervals $J_n / q_0 = [x_n/q_0,\, y_n/q_0]$ with parameters
+\[
+  X' := \frac{X}{q_0} = \frac{60N^2}{q_0}, \qquad h' := \frac{h}{q_0} = \frac{4N}{q_0} = \frac{2}{\sqrt{15 q_0}} (X')^{1/2},
+\]
+and the reduced residue class $c_0 \pmod{4T}$. By scale invariance, the $N+1$ intervals $[x_n/q_0,\, x_n/q_0 + 4N/q_0]$ ($N \le n \le 2N$) are pairwise disjoint, lie in $[X'/5, X']$, and satisfy $(x, x+h'] \subset J_n/q_0$, while the prime-power contribution satisfies the same $O(\log X' \cdot \log\log X') = o_{T, q_0}(h')$ bound. Letting $E_2(N)$ denote the number of integers $n \in [N, 2N]$ such that $J_n / q_0$ contains no prime $P_2 \equiv c_0 \pmod{4T}$,~\eqref{eq:kouk} yields
+\[
+  E_2(N) \cdot \frac{4N}{q_0} \le o_{T, q_0}(X') = o_{T, q_0}\!\left(\frac{60N^2}{q_0}\right),
+\]
+and hence $E_2(N) = o(N)$ as $N \to \infty$ (with $T, q_0$ fixed).
+
+Therefore, for all sufficiently large $N$, the number of integers $n \in [N, 2N]$ for which $J_n$ contains \emph{both} a prime $P_1 \equiv a \pmod{4T}$ \emph{and} a multiple $q_0 P_2$ with $P_2 \equiv c_0 \pmod{4T}$ prime is at least
+\[
+  (N + 1) - E_1(N) - E_2(N) = N - o(N) \ge 1.
+\]
+Choose any such $n \in [N, 2N]$, and let $P_1 \in J_n$ and $P_2 \in J_n/q_0$ be the corresponding primes. Since $N > \max(D+2, q_0/2)$, we have $P_1 \ge x_n > 12N^2 > 3$ and $P_2 \ge x_n/q_0 > 12N^2/q_0 > 3q_0$. Moreover, $q_0 P_2 \equiv q_0 c_0 \equiv a \pmod{4T}$. Setting
+\[
+  m_1 := \frac{P_1 + 1}{4}, \qquad m_2 := \frac{q_0 P_2 + 1}{4},
+\]
+we have $m_1, m_2 \in I_n$ and $m_1 \equiv r \equiv m_2 \pmod{T}$. Applying Lemma~\ref{lem:gaps} and Lemma~\ref{lem:witnesses} gives
+\[
+  2 = \ell(m_1) \equiv \ell(m_2) = 0 \pmod{p},
+\]
+so $p \mid 2$, contradicting that $p$ is an odd prime.
+\end{proof}
+
+\begin{remark}
+Because $q = 4T$ is fixed,~\eqref{eq:kouk} also follows directly from the classical $L^2$ mean-square method of Selberg~\cite{Selberg1943} and Saffari--Vaughan~\cite[Section~6]{SaffariVaughan1977} combined with character orthogonality, the truncated explicit formula~\cite[Theorem~12.12]{MontgomeryVaughan2006}, Huxley's zero-density estimate $N(\sigma, T_1, \chi) \ll_q T_1^{(12/5)(1-\sigma)+o(1)}$~\cite{Huxley1975}, and the Vinogradov--Korobov zero-free region for Dirichlet $L$-functions.
+\end{remark}
+
+\section{Computational Verification and Explicit Witnesses}\label{sec:comp}
+
+A standalone exact-arithmetic Python verification script (\texttt{verify\_andrews\_el\_bachraoui\_conj1.py}) was executed to independently check every algebraic component of the proof:
+\begin{enumerate}
+  \item Exact coefficientwise equality of the two definitions $\sum_{n \ge 0} \frac{q^{n+1}}{(q;q^2)_{n+1}}$ and $q\sum_{n \ge 0} \frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}$ of $q\omega(q)$ for all $0 \le m \le 2000$ ($0$ mismatches).
+  \item Exact equality between $(q^2;q^2)_\infty\,q\omega(q)$, Watson's Appell--Lerch series, and the divisor-sum formula~\eqref{eq:divisor} for all $1 \le m \le 2000$ ($0$ mismatches).
+  \item Verification of Lemma~\ref{lem:witnesses} across all $506$ prime cases ($4m-1 = P_1 > 3 \implies \ell(m)=2$) and all $413$ semiprime cases ($4m-1 = q_0 P_2 \implies \ell(m)=0$) with $m \le 2000$ ($0$ failures).
+  \item Direct construction of explicit contradiction witnesses $(n, m_1, m_2)$ with $m_1, m_2 \in I_n$, $m_1 \equiv m_2 \pmod{T}$, $\ell(m_1) = 2$, and $\ell(m_2) = 0$ for all $36$ test pairs $(T, D) \in \{1,2,3,4,5,6,12,30,60\} \times \{0,10,50,200\}$. Table~\ref{tab:witnesses} lists a representative sample (including $D = 0$, for which Lemma~\ref{lem:gaps}'s gap-interval argument applies verbatim).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit contradiction witnesses $(n, m_1, m_2)$ with $m_1, m_2 \in I_n = [3n^2+n+D+1,\, 3n^2+5n+1]$, $m_1 \equiv m_2 \pmod{T}$, $\ell(m_1) = 2$, and $\ell(m_2) = 0$.}
+\label{tab:witnesses}
+\begin{tabularx}{\linewidth}{@{}rr r r X X@{}}
+\toprule
+$T$ & $D$ & $n$ & $m_1 \pmod T$ & Prime witness $m_1$ ($4m_1-1 = P_1$) & Semiprime witness $m_2$ ($4m_2-1 = q_0 P_2$) \\
+\midrule
+$3$  & $0$   & $4$  & $2$  & $m_1 = 53$ ($4m_1-1 = 211$)     & $m_2 = 65$ ($4m_2-1 = 7 \cdot 37$) \\
+$5$  & $10$  & $6$  & $0$  & $m_1 = 125$ ($4m_1-1 = 499$)    & $m_2 = 130$ ($4m_2-1 = 3 \cdot 173$) \\
+$12$ & $50$  & $17$ & $11$ & $m_1 = 935$ ($4m_1-1 = 3739$)   & $m_2 = 947$ ($4m_2-1 = 7 \cdot 541$) \\
+$30$ & $50$  & $22$ & $2$  & $m_1 = 1562$ ($4m_1-1 = 6247$)  & $m_2 = 1532$ ($4m_2-1 = 11 \cdot 557$) \\
+$30$ & $200$ & $61$ & $26$ & $m_1 = 11456$ ($4m_1-1 = 45823$)& $m_2 = 11426$ ($4m_2-1 = 7 \cdot 6529$) \\
+$60$ & $200$ & $66$ & $18$ & $m_1 = 13398$ ($4m_1-1 = 53591$)& $m_2 = 13338$ ($4m_2-1 = 31 \cdot 1721$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{11}
+
+\bibitem{AhlgrenKim2015}
+S.~Ahlgren and B.~Kim,
+\emph{Mock theta functions and weakly holomorphic modular forms modulo $2$ and $3$},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{158} (2015), no.~1, 111--129.
+
+\bibitem{Andersen2014}
+N.~Andersen,
+\emph{Classification of congruences for mock theta functions and weakly holomorphic modular forms},
+Q.\ J.\ Math.\ \textbf{65} (2014), no.~3, 781--805.
+
+\bibitem{AndrewsElBachraoui2026}
+G.~E.~Andrews and M.~El Bachraoui,
+\emph{Periodicity of two-color partitions and their limits},
+preprint, \href{https://arxiv.org/abs/2612.08279}{\texttt{arXiv:2612.08279v1}} [math.NT], December 4, 2026.
+
+\bibitem{Fine1988}
+N.~J.~Fine,
+\emph{Basic Hypergeometric Series and Applications},
+Mathematical Surveys and Monographs, vol.~27, Amer.\ Math.\ Soc., Providence, RI, 1988.
+
+\bibitem{Huxley1975}
+M.~N.~Huxley,
+\emph{Large values of Dirichlet polynomials, III},
+Acta Arith.\ \textbf{26} (1975), no.~4, 435--444.
+
+\bibitem{Koukoulopoulos2015}
+D.~Koukoulopoulos,
+\emph{Primes in short arithmetic progressions},
+Int.\ J.\ Number Theory \textbf{11} (2015), no.~5, 1499--1521.
+
+\bibitem{MontgomeryVaughan2006}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory},
+Cambridge Studies in Advanced Mathematics, vol.~97, Cambridge Univ.\ Press, Cambridge, 2007.
+
+\bibitem{SaffariVaughan1977}
+B.~Saffari and R.~C.~Vaughan,
+\emph{On the fractional parts of $x/n$ and related sequences.\ II},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{27} (1977), no.~2, 1--30.
+
+\bibitem{Selberg1943}
+A.~Selberg,
+\emph{On the normal density of primes in small intervals, and the difference between consecutive primes},
+Arch.\ Math.\ Naturvid.\ \textbf{47} (1943), 87--105.
+
+\bibitem{Wang2026}
+W.~Wang,
+\emph{A classification of simple congruences for modular and mock modular forms of weights $1/2$ and $3/2$},
+preprint, \href{https://arxiv.org/abs/2612.08983}{\texttt{arXiv:2612.08983v1}} [math.NT], December 5, 2026.
+
+\bibitem{Watson1936}
+G.~N.~Watson,
+\emph{The final problem: An account of the mock theta functions},
+J.\ London Math.\ Soc.\ \textbf{11} (1936), no.~1, 55--80.
+
+\end{thebibliography}
+
+\end{document}

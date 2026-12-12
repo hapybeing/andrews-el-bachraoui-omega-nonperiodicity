@@ -1,0 +1,31 @@
+{
+  "title": "Non-Eventual Periodicity of Ramanujan's Mock Theta Function q*omega(q) Modulo Every Integer m >= 2",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "description": "We prove Conjecture 1 of George E. Andrews and Mohamed El Bachraoui (arXiv:2612.08279v1, December 2026): for every odd prime p, the Fourier coefficients of q*omega(q), where omega(q) is Ramanujan's third-order mock theta function, are not eventually periodic modulo p. Combined with Corollary 3 of Andrews and El Bachraoui (p = 2), this establishes unconditionally that the coefficients of q*omega(q) are not eventually periodic modulo any integer m >= 2. Includes the complete LaTeX manuscript and a standalone exact-arithmetic Python 3 verification suite.",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "keywords": [
+    "mock theta functions",
+    "Ramanujan",
+    "eventual periodicity",
+    "Appell-Lerch sums",
+    "Euler Pentagonal Number Theorem",
+    "primes in short intervals",
+    "number theory",
+    "arXiv:2612.08279"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.08279",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}

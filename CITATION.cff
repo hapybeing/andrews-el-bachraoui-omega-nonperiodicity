@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification suite, please cite it as below."
+title: "Non-Eventual Periodicity of Ramanujan's Mock Theta Function q*omega(q) Modulo Every Integer m >= 2"
+type: article
+authors:
+  - family-names: "Kumar"
+    given-names: "Gaurang"
+date-released: "2026-12-13"
+version: "1.0.0"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/hapybeing/andrews-el-bachraoui-omega-nonperiodicity"
+keywords:
+  - "mock theta functions"
+  - "eventual periodicity"
+  - "Appell-Lerch sums"
+  - "Euler Pentagonal Number Theorem"
+  - "primes in short intervals"
+  - "number theory"
