@@ -1,9 +1,11 @@
 # Non-Eventual Periodicity of Ramanujan's Mock Theta Function $q\omega(q)$ Modulo Every Integer $m \ge 2$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150413.svg)](https://doi.org/10.5281/zenodo.25150413)
 [![Verify & Build PDF](https://github.com/hapybeing/andrews-el-bachraoui-omega-nonperiodicity/actions/workflows/verify.yml/badge.svg)](https://github.com/hapybeing/andrews-el-bachraoui-omega-nonperiodicity/actions/workflows/verify.yml)
 
 **Author:** Gaurang Kumar  
 **Date:** December 13, 2026  
+**Zenodo DOI:** [`10.5281/zenodo.25150413`](https://doi.org/10.5281/zenodo.25150413)  
 **Target Open Problem:** Conjecture 1 of George E. Andrews and Mohamed El Bachraoui, *Periodicity of two-color partitions and their limits*, [`arXiv:2612.08279v1`](https://arxiv.org/abs/2612.08279) [math.NT] (December 4, 2026).
 
 ## Main Result
